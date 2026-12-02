@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Математика · Карта знаний · Свойства логарифмов</title>
+<style id="design-system">
+:root{color-scheme:dark;--bg:#19191e;--glow:#372630;--card-top:#303038;--card-bottom:#26262d;--line:#51515c;--text:#f8f8fa;--muted:#bfc0ca;--primary:#e3123f;--accent:#f3d98b;--border:#858590;--button:#3d3d47;--inset:#17171d;--notice:#f3d98b12;--good:#80d5aa;--bad:#ff91a6;--on-primary:#ffffff;--shadow:#00000022;}
+:root[data-theme="light"]{color-scheme:light;--bg:#f3f4f7;--glow:#f7e5eb;--card-top:#ffffff;--card-bottom:#f9f9fc;--line:#c9cbd5;--text:#20212b;--muted:#595c6c;--primary:#bc123b;--accent:#75540c;--border:#777b8b;--button:#e8e9f0;--inset:#ffffff;--notice:#75540c0d;--good:#17643f;--bad:#aa2042;--on-primary:#ffffff;--shadow:#18203512;}
+:root[data-theme="night"]{color-scheme:dark;--bg:#101827;--glow:#1d2c49;--card-top:#202e45;--card-bottom:#19253a;--line:#475c78;--text:#f4f7ff;--muted:#bac9de;--primary:#3369c9;--accent:#b9c5ff;--border:#8298b8;--button:#293d59;--inset:#101b2c;--notice:#b9c5ff12;--good:#83d9be;--bad:#ff9fb3;--on-primary:#ffffff;--shadow:#00000022;}
+:root[data-theme="sage"]{color-scheme:light;--bg:#f3f5ef;--glow:#e1eadd;--card-top:#ffffff;--card-bottom:#f8faf5;--line:#c5cec0;--text:#223126;--muted:#526552;--primary:#286344;--accent:#66531d;--border:#73836d;--button:#e5ebdf;--inset:#ffffff;--notice:#2863440d;--good:#24603b;--bad:#a4263c;--on-primary:#ffffff;--shadow:#20302012;}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0,var(--glow),var(--bg) 50%);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1050px;margin:auto;padding:25px 16px 70px}
+header,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:25px}
+.brand{font-weight:800;letter-spacing:.06em}
+.tag,.pill{border:1px solid var(--border);border-radius:30px;padding:5px 12px;font-size:13px}
+.card{background:linear-gradient(135deg,var(--card-top),var(--card-bottom));border:1px solid var(--line);border-radius:22px;padding:24px;margin:17px 0;box-shadow:0 12px 30px var(--shadow)}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.15;margin:0 0 16px}
+h2{font-size:25px;margin:0 0 14px}
+h3{font-size:19px;margin:10px 0}
+p{margin:10px 0 15px}
+.muted,small{color:var(--muted)}
+button{background:var(--button);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:12px 17px;font:inherit;font-weight:650;cursor:pointer}
+button.primary{color:var(--on-primary);background:var(--primary);border-color:var(--primary)}
+button.secondary{background:transparent}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+a{color:var(--accent);cursor:pointer}
+.foot{margin-top:36px;border-top:1px solid var(--line);padding-top:20px}
+.notice{padding:12px 15px;background:var(--notice);border-left:3px solid var(--accent);border-radius:6px;margin:14px 0}
+.error{border-left-color:var(--bad);background:var(--notice)}
+.success{border-left-color:var(--good);background:var(--notice)}
+.options{display:grid;gap:9px;margin:18px 0}
+.option{display:flex;gap:12px;padding:12px;border:1px solid var(--border);border-radius:12px}
+.option b{color:var(--accent);min-width:20px}
+.columns{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin:18px 0}
+.columns>div{background:var(--inset);border-radius:12px;padding:15px}
+.columns p{margin:7px 0}
+.answer{width:100%;max-width:440px;background:var(--inset);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:14px;font:20px system-ui;letter-spacing:3px}
+textarea{width:100%;min-height:230px;background:var(--inset);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,monospace;resize:vertical}
+select{background:var(--inset);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 9px}
+th{color:var(--accent)}
+.scroll{overflow-x:auto}
+.wheel{background:linear-gradient(135deg,var(--card-top),var(--card-bottom));border-radius:22px;padding:18px;margin:18px 0}
+.wheelHead{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:13px;font-weight:750}
+.wheel svg{display:block;width:100%;max-width:820px;margin:auto}
+.sectionPick{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.sectionPick button{font-size:13px;padding:8px 11px}
+.sectionPick button.active{border-color:var(--accent);color:var(--accent)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+#view{min-height:320px}
+@media(max-width:600px){
+main{padding:18px 12px 50px}
+.card{padding:17px}
+.columns{grid-template-columns:1fr}
+.wheel{padding:8px}
+.wheelHead{font-size:14px;padding:12px 8px}
+th,td{padding:8px 6px;font-size:12px}
+button{padding:11px 13px}
+}
+
+[hidden]{display:none!important} .brand{overflow-wrap:anywhere} .option{cursor:pointer;align-items:flex-start}.option:has(input:checked){border-color:var(--accent);background:var(--notice)}input{accent-color:var(--primary)}.theme{display:flex;align-items:center;gap:8px;font-size:13px}.bar{height:9px;border-radius:10px;background:var(--inset);overflow:hidden}.bar span{display:block;height:100%;background:var(--accent)}.skill-row{padding:13px 0;border-bottom:1px solid var(--line)}.skill-row p{margin:4px 0} .wheel svg{max-width:560px}.wheel svg .grid{stroke:var(--line);fill:none}.wheel svg .result{stroke:var(--accent);fill:var(--notice);stroke-width:3}.wheel svg text{fill:var(--text);font:15px system-ui}h1,h2,h3,p,label{overflow-wrap:anywhere}button,select{min-height:44px}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:22px;font-weight:700;width:100%} .review{border-top:1px solid var(--line);padding:12px 0}
+
+input[type="text"],input[type="number"]{background:var(--inset);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:14px;font:inherit;width:100%;max-width:440px} .option input{flex:0 0 auto;margin-top:5px} .option span{min-width:0} .skill-row h3{margin:0 0 6px} .result-summary{font-size:25px;font-weight:750} .wheel svg{overflow:visible} .question-title{font-size:22px;line-height:1.4;font-weight:700} .error-text{color:var(--bad)}
+
+
+/* Единый компонент задания: инструкция → материал → ответ */
+.card .question-title{font-size:22px;line-height:1.4;font-weight:700;margin:20px 0 18px;letter-spacing:normal}
+.task-materials{display:grid;gap:16px;margin:0 0 24px;min-width:0}
+.task-material{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.task-material .material-title{font-size:14px;line-height:1.4;font-weight:650;color:var(--muted);margin:0 0 12px}
+.material-content{font-size:17px;line-height:1.7;font-weight:400;letter-spacing:normal;overflow-wrap:anywhere}
+.material-content p{margin:0 0 14px;white-space:pre-wrap}
+.material-content>:last-child{margin-bottom:0}
+.material-content ol,.material-content ul{margin:0;padding-left:1.6em}
+.material-content li+li{margin-top:12px}
+.material-content figure{margin:0}
+.material-content img,.material-content svg{display:block;max-width:100%;height:auto}
+.material-content figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+.material-formula{font-size:22px;line-height:1.6;padding:8px 0}
+.material-scroll{max-width:100%;overflow-x:auto}
+.material-code{font:15px/1.6 ui-monospace,monospace;white-space:pre-wrap;margin:0}
+.answer-group{min-width:0;margin:0}
+.answer-group .answer-label{font-size:16px;line-height:1.5;font-weight:600;margin:0 0 12px;padding:0}
+.answer-group .options{margin:0}
+.answer-group .option{font-size:16px;line-height:1.6;font-weight:400}
+.answer-group .answer{font:inherit;letter-spacing:normal}
+.answer-hint{font-size:14px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+@media(max-width:600px){
+.card .question-title{font-size:20px}
+.task-material{padding:16px}
+.material-content{font-size:16px;line-height:1.65}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">МАТЕМАТИКА / КАРТА ЗНАНИЙ</div>
+    <label class="theme">Оформление
+      <select id="theme" aria-label="Оформление">
+        <option value="graphite">Графит</option>
+        <option value="light">Светлая</option>
+        <option value="night">Ночная синяя</option>
+        <option value="sage">Шалфейная</option>
+      </select>
+    </label>
+  </header>
+  <div id="view"></div>
+  <footer class="foot">
+    <span class="muted">Карта знаний · работает без интернета</span>
+    <span class="tag">Диагностика навыков</span>
+  </footer>
+</main>
+
+<script>
+'use strict';
+
+// ===== ДАННЫЕ ДИАГНОСТИКИ =====
+const DATA = {
+  subject: 'Математика',
+  audience: '11 класс · подготовка к ЕГЭ',
+  topic: 'Свойства логарифмов',
+  skills: [
+    {
+      id: 'S1',
+      name: 'Свойства произведения и частного',
+      repeat: 'Повторите формулы log_a(bc) = log_a(b) + log_a(c) и log_a(b/c) = log_a(b) − log_a(c). Потренируйтесь сводить сумму/разность логарифмов к одному логарифму.'
+    },
+    {
+      id: 'S2',
+      name: 'Переход к новому основанию',
+      repeat: 'Повторите формулу перехода log_a(b) = log_c(b)/log_c(a) и следствие log_{a^n}(b) = (1/n)·log_a(b). Особое внимание уделите корням и дробным основаниям.'
+    },
+    {
+      id: 'S3',
+      name: 'Логарифмические тождества',
+      repeat: 'Повторите основное тождество a^(log_a(b)) = b и свойство «цепочки» log_a(b)·log_b(c) = log_a(c). Это ключевые приёмы для заданий ЕГЭ.'
+    },
+    {
+      id: 'S4',
+      name: 'Комбинированные выражения',
+      repeat: 'Повторите комбинацию свойств: сведение произведения/частного к одному логарифму, вынесение показателя, переход к удобному основанию. Обратите внимание на десятичные дроби.'
+    },
+    {
+      id: 'S5',
+      name: 'Логарифмические уравнения',
+      repeat: 'Повторите определение логарифма: log_a(x) = b ⟺ x = a^b. Не забывайте проверять ОДЗ — аргумент логарифма должен быть положительным.'
+    }
+  ],
+  questions: [
+    {
+      id: 'Q1',
+      skillId: 'S1',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f1' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '6' },
+        { id: 'b', num: 2, text: '8' },
+        { id: 'c', num: 3, text: '10' },
+        { id: 'd', num: 4, text: '2' }
+      ],
+      answer: ['a'],
+      maxScore: 1,
+      explanation: 'log₂16 + log₂4 = 4 + 2 = 6. Можно также через сумму: log₂(16·4) = log₂64 = 6.',
+      recommendation: 'Повторите значения log₂(2ⁿ) и формулу log_a(b) + log_a(c) = log_a(bc).'
+    },
+    {
+      id: 'Q2',
+      skillId: 'S1',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f2' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '2' },
+        { id: 'b', num: 2, text: '3' },
+        { id: 'c', num: 3, text: '9' },
+        { id: 'd', num: 4, text: '27' }
+      ],
+      answer: ['b'],
+      maxScore: 1,
+      explanation: 'log₃54 − log₃2 = log₃(54/2) = log₃27 = 3.',
+      recommendation: 'Повторите формулу log_a(b) − log_a(c) = log_a(b/c) и степени тройки.'
+    },
+    {
+      id: 'Q3',
+      skillId: 'S2',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f3' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '2/3' },
+        { id: 'b', num: 2, text: '3/2' },
+        { id: 'c', num: 3, text: '3' },
+        { id: 'd', num: 4, text: '2' }
+      ],
+      answer: ['b'],
+      maxScore: 1,
+      explanation: 'Перейдём к основанию 3: log₉27 = log₃27 / log₃9 = 3/2.',
+      recommendation: 'Повторите формулу перехода к новому основанию и сведение к одному основанию.'
+    },
+    {
+      id: 'Q4',
+      skillId: 'S2',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f4' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '3' },
+        { id: 'b', num: 2, text: '4' },
+        { id: 'c', num: 3, text: '6' },
+        { id: 'd', num: 4, text: '9' }
+      ],
+      answer: ['c'],
+      maxScore: 1,
+      explanation: 'log_{√2}8 = log₂8 / log₂√2 = 3 / (1/2) = 6.',
+      recommendation: 'Повторите свойство log_{aⁿ}(b) = (1/n)·log_a(b) и работу с корнями.'
+    },
+    {
+      id: 'Q5',
+      skillId: 'S3',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f5' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '5' },
+        { id: 'b', num: 2, text: '7' },
+        { id: 'c', num: 3, text: '25' },
+        { id: 'd', num: 4, text: '35' }
+      ],
+      answer: ['b'],
+      maxScore: 1,
+      explanation: 'По основному логарифмическому тождеству a^(log_a(b)) = b, значит 5^(log₅7) = 7.',
+      recommendation: 'Повторите основное тождество a^(log_a(b)) = b — это ключ для многих заданий ЕГЭ.'
+    },
+    {
+      id: 'Q6',
+      skillId: 'S3',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f6' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '2' },
+        { id: 'b', num: 2, text: '3' },
+        { id: 'c', num: 3, text: '7' },
+        { id: 'd', num: 4, text: '21' }
+      ],
+      answer: ['a'],
+      maxScore: 1,
+      explanation: 'По свойству цепочки: log₇3 · log₃49 = log₇49 = 2.',
+      recommendation: 'Повторите свойство log_a(b)·log_b(c) = log_a(c) — «сокращение» среднего основания.'
+    },
+    {
+      id: 'Q7',
+      skillId: 'S4',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f7' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '4' },
+        { id: 'b', num: 2, text: '5' },
+        { id: 'c', num: 3, text: '6' },
+        { id: 'd', num: 4, text: '10' }
+      ],
+      answer: ['c'],
+      maxScore: 1,
+      explanation: 'log₂20 + log₂3,2 = log₂(20·3,2) = log₂64 = 6.',
+      recommendation: 'Повторите работу с десятичными дробями в логарифмах и подбор «удобных» произведений.'
+    },
+    {
+      id: 'Q8',
+      skillId: 'S4',
+      instruction: 'Найдите значение выражения.',
+      materials: [{ type: 'formula', title: 'Выражение', content: 'f8' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '1' },
+        { id: 'b', num: 2, text: '2' },
+        { id: 'c', num: 3, text: '7' },
+        { id: 'd', num: 4, text: '49' }
+      ],
+      answer: ['b'],
+      maxScore: 1,
+      explanation: 'log₇98 − log₇2 = log₇(98/2) = log₇49 = 2.',
+      recommendation: 'Повторите формулу разности логарифмов и проверку делимости аргументов.'
+    },
+    {
+      id: 'Q9',
+      skillId: 'S5',
+      instruction: 'Решите уравнение.',
+      materials: [{ type: 'formula', title: 'Уравнение', content: 'f9' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '2' },
+        { id: 'b', num: 2, text: '4' },
+        { id: 'c', num: 3, text: '6' },
+        { id: 'd', num: 4, text: '11' }
+      ],
+      answer: ['b'],
+      maxScore: 1,
+      explanation: 'По определению логарифма: x + 5 = 3² = 9, откуда x = 4. Проверка ОДЗ: 4 + 5 = 9 > 0 ✓.',
+      recommendation: 'Повторите определение логарифма и обязательную проверку ОДЗ.'
+    },
+    {
+      id: 'Q10',
+      skillId: 'S5',
+      instruction: 'Решите уравнение.',
+      materials: [{ type: 'formula', title: 'Уравнение', content: 'f10' }],
+      type: 'radio',
+      options: [
+        { id: 'a', num: 1, text: '2' },
+        { id: 'b', num: 2, text: '3' },
+        { id: 'c', num: 3, text: '5' },
+        { id: 'd', num: 4, text: '8' }
+      ],
+      answer: ['c'],
+      maxScore: 1,
+      explanation: 'x + 3 = 4^{1,5} = 4^{3/2} = (√4)³ = 8, откуда x = 5. Проверка ОДЗ: 5 + 3 = 8 > 0 ✓.',
+      recommendation: 'Повторите возведение в дробную степень и работу с корнями.'
+    }
+  ]
+};
+
+// ===== СОСТОЯНИЕ =====
+const state = {
+  screen: 'start',
+  qIndex: 0,
+  answers: {},
+  finished: false
+};
+
+// ===== УТИЛИТЫ =====
+const $ = (sel, root = document) => root.querySelector(sel);
+const view = () => $('#view');
+
+function clearView() {
+  const v = view();
+  while (v.firstChild) v.removeChild(v.firstChild);
+}
+
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const k in attrs) {
+    if (k === 'class') node.className = attrs[k];
+    else if (k === 'text') node.textContent = attrs[k];
+    else if (k === 'html') {} // не используем
+    else node.setAttribute(k, attrs[k]);
+  }
+  (Array.isArray(children) ? children : [children]).forEach(c => {
+    if (c == null) return;
+    if (typeof c === 'string') node.appendChild(document.createTextNode(c));
+    else node.appendChild(c);
+  });
+  return node;
+}
+
+// ===== MATHML =====
+function mml(tag, attrs = {}, text) {
+  const n = document.createElementNS('http://www.w3.org/1998/Math/MathML', tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text != null) n.textContent = text;
+  return n;
+}
+function mmlSub(base, sub) {
+  const ms = mml('msub');
+  ms.appendChild(mml('mi', {}, base));
+  ms.appendChild(mml('mn', {}, sub));
+  return ms;
+}
+
+function buildFormula(key) {
+  const math = document.createElementNS('http://www.w3.org/1998/Math/MathML', 'math');
+  math.setAttribute('display', 'block');
+
+  if (key === 'f1') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '2'));
+    mrow.appendChild(mml('mn', {}, '16'));
+    mrow.appendChild(mml('mo', {}, '+'));
+    mrow.appendChild(mmlSub('log', '2'));
+    mrow.appendChild(mml('mn', {}, '4'));
+    math.appendChild(mrow);
+  } else if (key === 'f2') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '3'));
+    mrow.appendChild(mml('mn', {}, '54'));
+    mrow.appendChild(mml('mo', {}, '−'));
+    mrow.appendChild(mmlSub('log', '3'));
+    mrow.appendChild(mml('mn', {}, '2'));
+    math.appendChild(mrow);
+  } else if (key === 'f3') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '9'));
+    mrow.appendChild(mml('mn', {}, '27'));
+    math.appendChild(mrow);
+  } else if (key === 'f4') {
+    const mrow = mml('mrow');
+    const msub = mmlSub('log', '');
+    const msqrt = mml('msqrt');
+    msqrt.appendChild(mml('mn', {}, '2'));
+    msub.replaceChild(msqrt, msub.lastChild);
+    mrow.appendChild(msub);
+    mrow.appendChild(mml('mn', {}, '8'));
+    math.appendChild(mrow);
+  } else if (key === 'f5') {
+    const msup = mml('msup');
+    msup.appendChild(mml('mn', {}, '5'));
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '5'));
+    mrow.appendChild(mml('mn', {}, '7'));
+    msup.appendChild(mrow);
+    math.appendChild(msup);
+  } else if (key === 'f6') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '7'));
+    mrow.appendChild(mml('mn', {}, '3'));
+    mrow.appendChild(mml('mo', {}, '⋅'));
+    mrow.appendChild(mmlSub('log', '3'));
+    mrow.appendChild(mml('mn', {}, '49'));
+    math.appendChild(mrow);
+  } else if (key === 'f7') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '2'));
+    mrow.appendChild(mml('mn', {}, '20'));
+    mrow.appendChild(mml('mo', {}, '+'));
+    mrow.appendChild(mmlSub('log', '2'));
+    mrow.appendChild(mml('mn', {}, '3,2'));
+    math.appendChild(mrow);
+  } else if (key === 'f8') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '7'));
+    mrow.appendChild(mml('mn', {}, '98'));
+    mrow.appendChild(mml('mo', {}, '−'));
+    mrow.appendChild(mmlSub('log', '7'));
+    mrow.appendChild(mml('mn', {}, '2'));
+    math.appendChild(mrow);
+  } else if (key === 'f9') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '3'));
+    const mrow2 = mml('mrow');
+    mrow2.appendChild(mml('mi', {}, 'x'));
+    mrow2.appendChild(mml('mo', {}, '+'));
+    mrow2.appendChild(mml('mn', {}, '5'));
+    mrow.appendChild(mrow2);
+    mrow.appendChild(mml('mo', {}, '='));
+    mrow.appendChild(mml('mn', {}, '2'));
+    math.appendChild(mrow);
+  } else if (key === 'f10') {
+    const mrow = mml('mrow');
+    mrow.appendChild(mmlSub('log', '4'));
+    const mrow2 = mml('mrow');
+    mrow2.appendChild(mml('mi', {}, 'x'));
+    mrow2.appendChild(mml('mo', {}, '+'));
+    mrow2.appendChild(mml('mn', {}, '3'));
+    mrow.appendChild(mrow2);
+    mrow.appendChild(mml('mo', {}, '='));
+    mrow.appendChild(mml('mn', {}, '1,5'));
+    math.appendChild(mrow);
+  }
+  return math;
+}
+
+function renderMaterial(mat) {
+  const section = el('section', { class: 'task-material' });
+  const title = el('h3', { class: 'material-title', text: mat.title });
+  section.appendChild(title);
+  const content = el('div', { class: 'material-content' });
+  if (mat.type === 'formula') {
+    const wrap = el('div', { class: 'material-formula material-scroll' });
+    wrap.appendChild(buildFormula(mat.content));
+    content.appendChild(wrap);
+  } else if (mat.type === 'text') {
+    content.appendChild(el('p', { text: mat.content }));
+  }
+  section.appendChild(content);
+  return section;
+}
+
+// ===== ЭКРАН «НАЧАЛО» =====
+function renderStart() {
+  clearView();
+  const v = view();
+
+  const card1 = el('section', { class: 'card' });
+  card1.appendChild(el('h1', { text: DATA.topic }));
+  card1.appendChild(el('p', { class: 'muted', text: DATA.subject + ' · ' + DATA.audience }));
+  card1.appendChild(el('p', { text: 'Диагностика по свойствам логарифмов. 10 заданий, 5 навыков. Отвечайте вдумчиво: результаты покажут, какие приёмы уже получаются, а какие стоит повторить.' }));
+  const pill = el('span', { class: 'pill', text: DATA.questions.length + ' заданий · ' + DATA.skills.length + ' навыков' });
+  card1.appendChild(pill);
+  const actions = el('div', { class: 'actions' });
+  const btn = el('button', { class: 'primary', type: 'button', text: 'Начать диагностику' });
+  btn.addEventListener('click', () => {
+    state.screen = 'question';
+    state.qIndex = 0;
+    render();
+  });
+  actions.appendChild(btn);
+  card1.appendChild(actions);
+  v.appendChild(card1);
+
+  const card2 = el('section', { class: 'card' });
+  card2.appendChild(el('h2', { text: 'Как это работает' }));
+  card2.appendChild(el('p', { text: 'За каждый верный ответ начисляется 1 балл. По итогам для каждого навыка считается процент выполнения и определяется уровень: «Хорошо получается» (от 80%), «Стоит закрепить» (50–80%), «Нужно повторить» (ниже 50%).' }));
+  card2.appendChild(el('p', { class: 'muted', text: 'Ответы сохраняются при переходах между вопросами и смене темы оформления. После перезагрузки страницы попытки начинаются заново.' }));
+  v.appendChild(card2);
+}
+
+// ===== ЭКРАН «ВОПРОСЫ» =====
+function renderQuestion() {
+  clearView();
+  const v = view();
+  const q = DATA.questions[state.qIndex];
+  const total = DATA.questions.length;
+  const i = state.qIndex + 1;
+
+  const card = el('section', { class: 'card', 'aria-labelledby': 'question-title' });
+
+  card.appendChild(el('p', { class: 'muted', text: 'Вопрос ' + i + ' из ' + total }));
+  const bar = el('div', { class: 'bar' });
+  bar.appendChild(el('span', { style: 'width:' + (i / total * 100) + '%' }));
+  card.appendChild(bar);
+
+  const title = el('h2', { class: 'question-title', id: 'question-title', tabindex: '-1', text: q.instruction });
+  card.appendChild(title);
+
+  if (q.materials && q.materials.length) {
+    const mats = el('div', { class: 'task-materials' });
+    q.materials.forEach(m => mats.appendChild(renderMaterial(m)));
+    card.appendChild(mats);
+  }
+
+  const fieldset = el('fieldset', { class: 'answer-group', 'aria-describedby': 'question-title' });
+  if (q.type === 'radio') {
+    fieldset.appendChild(el('legend', { class: 'answer-label', text: 'Выберите один ответ' }));
+    const opts = el('div', { class: 'options' });
+    const saved = state.answers[q.id];
+    q.options.forEach(opt => {
+      const label = el('label', { class: 'option' });
+      const inp = el('input', { type: 'radio', name: 'q_' + q.id, value: opt.id });
+      if (saved && saved.length && saved[0] === opt.id) inp.checked = true;
+      inp.addEventListener('change', () => {
+        state.answers[q.id] = [opt.id];
+        updateNextBtn();
+      });
+      label.appendChild(inp);
+      const b = el('b', { text: opt.num + '.' });
+      label.appendChild(b);
+      label.appendChild(el('span', { text: opt.text }));
+      opts.appendChild(label);
+    });
+    fieldset.appendChild(opts);
+  }
+  card.appendChild(fieldset);
+
+  const actions = el('div', { class: 'actions' });
+  const prev = el('button', { type: 'button', text: 'Назад' });
+  if (state.qIndex === 0) prev.disabled = true;
+  prev.addEventListener('click', () => {
+    if (state.qIndex > 0) {
+      state.qIndex--;
+      render();
+    }
+  });
+  actions.appendChild(prev);
+
+  const isLast = state.qIndex === total - 1;
+  const next = el('button', { type: 'button', class: 'primary', text: isLast ? 'Завершить' : 'Далее' });
+  next.id = 'next-btn';
+  next.addEventListener('click', () => {
+    if (!hasAnswer(q)) return;
+    if (isLast) {
+      state.finished = true;
+      state.screen = 'map';
+      render();
+    } else {
+      state.qIndex++;
+      render();
+    }
+  });
+  actions.appendChild(next);
+  card.appendChild(actions);
+
+  v.appendChild(card);
+
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  title.focus();
+  updateNextBtn();
+}
+
+function hasAnswer(q) {
+  const a = state.answers[q.id];
+  if (q.type === 'radio') return !!(a && a.length);
+  return false;
+}
+
+function updateNextBtn() {
+  const btn = $('#next-btn');
+  if (!btn) return;
+  const q = DATA.questions[state.qIndex];
+  btn.disabled = !hasAnswer(q);
+}
+
+// ===== РАСЧЁТЫ =====
+function computeResults() {
+  const bySkill = {};
+  DATA.skills.forEach(s => { bySkill[s.id] = { earned: 0, max: 0, count: 0 }; });
+  let totalEarned = 0, totalMax = 0;
+  DATA.questions.forEach(q => {
+    const s = bySkill[q.skillId];
+    s.max += q.maxScore;
+    s.count++;
+    totalMax += q.maxScore;
+    const ans = state.answers[q.id] || [];
+    const correct = arraysEqual(ans.slice().sort(), q.answer.slice().sort());
+    if (correct) {
+      s.earned += q.maxScore;
+      totalEarned += q.maxScore;
+    }
+  });
+  const skills = DATA.skills.map(s => {
+    const r = bySkill[s.id];
+    const pct = r.max > 0 ? (r.earned / r.max * 100) : 0;
+    let level;
+    if (r.max === 0) level = 'Не проверен';
+    else if (pct >= 80) level = 'Хорошо получается';
+    else if (pct >= 50) level = 'Стоит закрепить';
+    else level = 'Нужно повторить';
+    return {
+      id: s.id,
+      name: s.name,
+      repeat: s.repeat,
+      earned: r.earned,
+      max: r.max,
+      count: r.count,
+      pct: pct,
+      level: level,
+      preliminary: r.count < 3 && r.max > 0
+    };
+  });
+  const totalPct = totalMax > 0 ? (totalEarned / totalMax * 100) : 0;
+  return { skills, totalEarned, totalMax, totalPct };
+}
+
+function arraysEqual(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
+}
+
+function isCorrect(q) {
+  const ans = state.answers[q.id] || [];
+  return arraysEqual(ans.slice().sort(), q.answer.slice().sort());
+}
+
+function userAnswerText(q) {
+  const ans = state.answers[q.id] || [];
+  if (!ans.length) return '— нет ответа —';
+  if (q.type === 'radio') {
+    const opt = q.options.find(o => o.id === ans[0]);
+    return opt ? (opt.num + '. ' + opt.text) : '—';
+  }
+  return ans.join(', ');
+}
+
+function correctAnswerText(q) {
+  if (q.type === 'radio') {
+    return q.answer.map(id => {
+      const o = q.options.find(x => x.id === id);
+      return o ? (o.num + '. ' + o.text) : id;
+    }).join(', ');
+  }
+  return q.answer.join(', ');
+}
+
+// ===== ЭКРАН «КАРТА ЗНАНИЙ» =====
+function renderMap() {
+  clearView();
+  const v = view();
+  const res = computeResults();
+
+  const card = el('section', { class: 'card' });
+  card.appendChild(el('h2', { text: 'Карта знаний' }));
+  card.appendChild(el('p', { class: 'result-summary', text: res.totalEarned + ' из ' + res.totalMax + ' баллов · ' + Math.round(res.totalPct) + '%' }));
+
+  const wheel = el('div', { class: 'wheel' });
+  const head = el('div', { class: 'wheelHead' });
+  head.appendChild(el('span', { text: 'Карта знаний · шкала 0–100%' }));
+  head.appendChild(el('span', { class: 'muted', text: DATA.skills.length + ' навыков' }));
+  wheel.appendChild(head);
+
+  const checked = res.skills.filter(s => s.max > 0);
+  if (checked.length >= 3) {
+    wheel.appendChild(buildWheel(res.skills));
+  }
+
+  const list = el('div');
+  res.skills.forEach((s, idx) => {
+    const row = el('div', { class: 'skill-row' });
+    row.appendChild(el('h3', { text: (idx + 1) + '. ' + s.name }));
+    if (s.max === 0) {
+      row.appendChild(el('p', { class: 'muted', text: 'Не проверен' }));
+    } else {
+      row.appendChild(el('p', { text: Math.round(s.pct) + '% · ' + s.earned + ' из ' + s.max + (s.count < 3 ? ' (предварительно)' : '') }));
+      row.appendChild(el('p', { text: s.level }));
+      const bar = el('div', { class: 'bar' });
+      bar.appendChild(el('span', { style: 'width:' + Math.min(100, Math.round(s.pct)) + '%' }));
+      row.appendChild(bar);
+    }
+    list.appendChild(row);
+  });
+  wheel.appendChild(list);
+  card.appendChild(wheel);
+
+  const actions = el('div', { class: 'actions' });
+  const recBtn = el('button', { class: 'primary', type: 'button', text: 'Что повторить' });
+  recBtn.addEventListener('click', () => { state.screen = 'recommend'; render(); });
+  actions.appendChild(recBtn);
+  const errBtn = el('button', { type: 'button', text: 'Посмотреть ошибки' });
+  errBtn.addEventListener('click', () => { state.screen = 'review'; render(); });
+  actions.appendChild(errBtn);
+  const retry = el('button', { type: 'button', text: 'Пройти заново' });
+  retry.addEventListener('click', resetAndStart);
+  actions.appendChild(retry);
+  card.appendChild(actions);
+
+  v.appendChild(card);
+}
+
+function buildWheel(skills) {
+  const W = 560, H = 440, CX = 280, CY = 210, R = 145, LABEL_R = 173;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Карта навыков в виде радиальной диаграммы');
+
+  [0.25, 0.5, 0.75, 1].forEach(k => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', CX);
+    c.setAttribute('cy', CY);
+    c.setAttribute('r', R * k);
+    c.setAttribute('class', 'grid');
+    c.setAttribute('stroke-width', '1');
+    svg.appendChild(c);
+  });
+
+  const n = skills.length;
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const angle = -Math.PI / 2 + 2 * Math.PI * i / n;
+    const x = CX + R * Math.cos(angle);
+    const y = CY + R * Math.sin(angle);
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', CX);
+    line.setAttribute('y1', CY);
+    line.setAttribute('x2', x);
+    line.setAttribute('y2', y);
+    line.setAttribute('class', 'grid');
+    line.setAttribute('stroke-width', '1');
+    svg.appendChild(line);
+
+    const lx = CX + LABEL_R * Math.cos(angle);
+    const ly = CY + LABEL_R * Math.sin(angle);
+    const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+    t.setAttribute('x', lx);
+    t.setAttribute('y', ly);
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('dominant-baseline', 'middle');
+    t.textContent = (i + 1);
+    svg.appendChild(t);
+
+    const s = skills[i];
+    const pct = s.max > 0 ? s.pct : 0;
+    const pr = R * pct / 100;
+    pts.push({
+      x: CX + pr * Math.cos(angle),
+      y: CY + pr * Math.sin(angle)
+    });
+  }
+
+  for (let k = 1; k <= 24; k++) {
+    const inner = pts.map(p => ({
+      x: CX + (p.x - CX) * k / 24,
+      y: CY + (p.y - CY) * k / 24
+    }));
+    const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    poly.setAttribute('points', inner.map(p => p.x + ',' + p.y).join(' '));
+    poly.setAttribute('fill', 'none');
+    poly.setAttribute('stroke', 'var(--accent)');
+    poly.setAttribute('stroke-width', '0.6');
+    poly.setAttribute('opacity', '0.4');
+    svg.appendChild(poly);
+  }
+
+  const result = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  result.setAttribute('points', pts.map(p => p.x + ',' + p.y).join(' '));
+  result.setAttribute('class', 'result');
+  svg.appendChild(result);
+
+  pts.forEach(p => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', p.x);
+    c.setAttribute('cy', p.y);
+    c.setAttribute('r', '4');
+    c.setAttribute('fill', 'var(--accent)');
+    svg.appendChild(c);
+  });
+
+  return svg;
+}
+
+// ===== ЭКРАН «РЕКОМЕНДАЦИИ» =====
+function renderRecommend() {
+  clearView();
+  const v = view();
+  const res = computeResults();
+  const card = el('section', { class: 'card' });
+  card.appendChild(el('h2', { text: 'Рекомендации' }));
+
+  const strong = res.skills.filter(s => s.max > 0 && s.pct >= 80);
+  const weak = res.skills.filter(s => s.max > 0 && s.pct < 80).slice();
+
+  if (strong.length) {
+    card.appendChild(el('h3', { text: 'Что уже получается' }));
+    const ul = el('div', { class: 'notice success' });
+    strong.forEach(s => {
+      ul.appendChild(el('p', { text: '• ' + s.name + ' — ' + Math.round(s.pct) + '%' }));
+    });
+    card.appendChild(ul);
+  }
+
+  if (weak.length === 0) {
+    card.appendChild(el('div', { class: 'notice success' }, [
+      el('p', { text: 'По этим заданиям все проверенные навыки на высоком уровне.' })
+    ]));
+  } else {
+    weak.sort((a, b) => a.pct - b.pct);
+    card.appendChild(el('h3', { text: 'С чего начать' }));
+    const first = weak[0];
+    const startBlock = el('div', { class: 'notice' });
+    startBlock.appendChild(el('p', { text: first.name + ' — ' + Math.round(first.pct) + '%' }));
+    startBlock.appendChild(el('p', { text: first.repeat }));
+    card.appendChild(startBlock);
+
+    if (weak.length > 1) {
+      card.appendChild(el('h3', { text: 'Также стоит повторить' }));
+      for (let i = 1; i < weak.length; i++) {
+        const s = weak[i];
+        const block = el('div', { class: 'notice' });
+        block.appendChild(el('p', { text: s.name + ' — ' + Math.round(s.pct) + '%' }));
+        block.appendChild(el('p', { text: s.repeat }));
+        card.appendChild(block);
+      }
+    }
+  }
+
+  const actions = el('div', { class: 'actions' });
+  const back = el('button', { type: 'button', text: 'К результатам' });
+  back.addEventListener('click', () => { state.screen = 'map'; render(); });
+  actions.appendChild(back);
+  const retry = el('button', { type: 'button', text: 'Пройти заново' });
+  retry.addEventListener('click', resetAndStart);
+  actions.appendChild(retry);
+  card.appendChild(actions);
+  v.appendChild(card);
+}
+
+// ===== ЭКРАН «РАЗБОР ОШИБОК» =====
+function renderReview() {
+  clearView();
+  const v = view();
+  const card = el('section', { class: 'card' });
+  card.appendChild(el('h2', { text: 'Разбор ошибок' }));
+
+  const mistakes = DATA.questions.filter(q => !isCorrect(q));
+  if (mistakes.length === 0) {
+    card.appendChild(el('div', { class: 'notice success' }, [
+      el('p', { text: 'Все ответы верные.' })
+    ]));
+  } else {
+    mistakes.forEach((q, idx) => {
+      const rev = el('div', { class: 'review' });
+      rev.appendChild(el('h3', { text: 'Задание ' + (DATA.questions.indexOf(q) + 1) + ' · навык: ' + skillName(q.skillId) }));
+      rev.appendChild(el('p', { text: q.instruction }));
+
+      if (q.materials && q.materials.length) {
+        const mats = el('div', { class: 'task-materials' });
+        q.materials.forEach(m => mats.appendChild(renderMaterial(m)));
+        rev.appendChild(mats);
+      }
+
+      const cols = el('div', { class: 'columns' });
+      const your = el('div');
+      your.appendChild(el('p', { class: 'muted', text: 'Ваш ответ' }));
+      your.appendChild(el('p', { text: userAnswerText(q) }));
+      cols.appendChild(your);
+      const correct = el('div');
+      correct.appendChild(el('p', { class: 'muted', text: 'Правильный ответ' }));
+      correct.appendChild(el('p', { text: correctAnswerText(q) }));
+      cols.appendChild(correct);
+      rev.appendChild(cols);
+
+      const score = isCorrect(q) ? q.maxScore : 0;
+      rev.appendChild(el('p', { text: 'Балл: ' + score + ' из ' + q.maxScore }));
+
+      const expl = el('div', { class: 'notice' });
+      expl.appendChild(el('p', { text: q.explanation }));
+      rev.appendChild(expl);
+
+      if (!isCorrect(q)) {
+        const rec = el('div', { class: 'notice error' });
+        rec.appendChild(el('p', { text: 'Что повторить: ' + q.recommendation }));
+        rev.appendChild(rec);
+      }
+      card.appendChild(rev);
+    });
+  }
+
+  const actions = el('div', { class: 'actions' });
+  const back = el('button', { type: 'button', text: 'К результатам' });
+  back.addEventListener('click', () => { state.screen = 'map'; render(); });
+  actions.appendChild(back);
+  card.appendChild(actions);
+  v.appendChild(card);
+}
+
+function skillName(id) {
+  const s = DATA.skills.find(x => x.id === id);
+  return s ? s.name : id;
+}
+
+// ===== СБРОС =====
+function resetAndStart() {
+  state.answers = {};
+  state.qIndex = 0;
+  state.finished = false;
+  state.screen = 'start';
+  render();
+}
+
+// ===== МАРШРУТИЗАЦИЯ =====
+function render() {
+  switch (state.screen) {
+    case 'start': renderStart(); break;
+    case 'question': renderQuestion(); break;
+    case 'map': renderMap(); break;
+    case 'recommend': renderRecommend(); break;
+    case 'review': renderReview(); break;
+  }
+}
+
+// ===== ТЕМА =====
+const themeSel = $('#theme');
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  themeSel.value = t;
+}
+themeSel.addEventListener('change', e => applyTheme(e.target.value));
+applyTheme('light');
+
+// Старт
+render();
+</script>
+</body>
+</html>
